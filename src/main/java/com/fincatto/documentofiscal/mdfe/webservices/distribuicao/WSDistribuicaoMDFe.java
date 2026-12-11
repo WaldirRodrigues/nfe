@@ -86,7 +86,13 @@ public class WSDistribuicaoMDFe {
 		final byte[] conteudo = Base64.getDecoder().decode(conteudoEncode);
 		// le os bytes crus (sem readLine), preservando quebras de linha dentro de campos texto do XML
 		try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(conteudo))) {
-			return new String(gis.readAllBytes(), StandardCharsets.UTF_8);
+			final java.io.ByteArrayOutputStream saida = new java.io.ByteArrayOutputStream();
+			final byte[] buffer = new byte[4096];
+			int lidos;
+			while ((lidos = gis.read(buffer)) != -1) {
+			    saida.write(buffer, 0, lidos);
+			}
+			return new String(saida.toByteArray(), StandardCharsets.UTF_8);
 		}
 	}
 }
