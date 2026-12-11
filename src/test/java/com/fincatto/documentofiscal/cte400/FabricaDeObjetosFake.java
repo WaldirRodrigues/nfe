@@ -74,6 +74,15 @@ public class FabricaDeObjetosFake {
         return cteValorPrestacaoServico;
     }
 
+    public static CTeNotaInfoIdeGrupoCompraGovernamental getGrupoCompraGovernamental() {
+        final CTeNotaInfoIdeGrupoCompraGovernamental grupoCompraGovernamental = new CTeNotaInfoIdeGrupoCompraGovernamental();
+        grupoCompraGovernamental.setTipoEntidadeGovernamental(CTTipoEntidadeGovernamental.UNIAO);
+        grupoCompraGovernamental.setPercentualRedutor(new BigDecimal("10"));
+        grupoCompraGovernamental.setTipoOperacaoGovernamental(CTTipoOperacaoGovernamental.RECEBIMENTO_PAGAMENTO_REALIZADO);
+        grupoCompraGovernamental.setDocumentosAnteriores(Collections.singletonList("12345678901234567890123456789012345678901234"));
+        return grupoCompraGovernamental;
+    }
+
     public static CTeNotaInfoValorPrestacaoServicoComponentesValorPrestacao getComponenteValorPrestacao() {
         final CTeNotaInfoValorPrestacaoServicoComponentesValorPrestacao cteNComponentesValorPrestacao = new CTeNotaInfoValorPrestacaoServicoComponentesValorPrestacao();
         cteNComponentesValorPrestacao.setNomeComponente("FRETE");
@@ -146,6 +155,12 @@ public class FabricaDeObjetosFake {
         cteInfoNFe.setDataPrevistaEntrega(FabricaDeObjetosFake.getLocalDate());
         cteInfoNFe.setInfoUnidCarga(Collections.singletonList(FabricaDeObjetosFake.getInfoUnidadeCarga()));
         return cteInfoNFe;
+    }
+
+    public static CTeNotaInfoCTeNormalInfoDocumentosInfoDCe getInfoDCe() {
+        final CTeNotaInfoCTeNormalInfoDocumentosInfoDCe cteInfoDCe = new CTeNotaInfoCTeNormalInfoDocumentosInfoDCe();
+        cteInfoDCe.setChave("12345678901234567890123456789012345678901234");
+        return cteInfoDCe;
     }
 
     public static CTeNotaInfoCTeNormalInfoDocumentosInfoUnidadeCarga getInfoUnidadeCarga() {
